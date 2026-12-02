@@ -1,0 +1,24 @@
+
+# Projeto Almoxarifado
+
+**Aluno:* adilson de liz junior
+
+**Turma:** noturno
+
+## Descrição
+
+Este projeto desenvolve o back-end de um sistema de
+controle de estoque de um almoxarifado, utilizando
+Python e programação orientada a objetos.
+
+O sistema permite cadastrar produtos, consultar
+estoques, registrar entradas e saídas, calcular o
+valor total do estoque e gerar solicitações de compra.
+
+## Como executar o teste
+
+Na pasta principal do projeto, execute:
+
+```bash
+python -m testes.teste_almoxarifado
+```

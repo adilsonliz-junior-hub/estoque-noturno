@@ -1,0 +1,67 @@
+# produtos/almoxarifado.py — a classe Almoxarifado guarda os produtos de uma unidade
+
+class Almoxarifado:
+    # Construtor: o almoxarifado nasce com o nome da unidade e sem produtos
+    def __init__(self, unidade):
+        self.unidade = unidade
+        self.produtos = []
+
+    # Guarda um objeto Produto no fim da lista
+    def adicionar(self, produto):
+        self.produtos.append(produto)
+
+    # 1. Busca um produto pelo código e devolve o objeto ou None se não existir
+    def buscar(self, codigo):
+        for p in self.produtos:
+            if p.codigo == codigo:
+                return p
+        return None
+
+    # 2. Registra a entrada de itens no estoque de um produto existente
+    def entrada(self, codigo, qtd):
+        p = self.buscar(codigo)
+        if p is None:
+            return False
+        p.entrada(qtd)
+        return True
+
+    # 3. Registra a saída de itens do estoque se o produto existir e tiver saldo
+    def saida(self, codigo, qtd):
+        p = self.buscar(codigo)
+        if p is None:
+            return False
+        return p.saida(qtd)
+
+    # 4. Devolve uma lista de dicionários com os dados de todos os produtos
+    def listar(self):
+        lista = []
+        for p in self.produtos:
+            lista.append(p.listar_produtos())
+        return lista
+
+    # 5. Devolve uma lista reduzida apenas com produtos em "Repor" ou "Em falta"
+    def solicitacao_compra(self):
+        pedido = []
+        for p in self.produtos:
+            if p.situacao() != "OK":
+                pedido.append({
+                    "codigo": p.codigo,
+                    "nome": p.nome,
+                    "situacao": p.situacao()
+                })
+        return pedido
+
+    # 6. Calcula e devolve o valor financeiro total parado no estoque
+    def valor_estoque(self):
+        total = 0
+        for p in self.produtos:
+            total = total + (p.quantidade * p.preco)
+        return total
+
+    # 7. Devolve um dicionário com o resumo completo do almoxarifado
+    def para_dicionario(self):
+        return {
+            "unidade": self.unidade,
+            "total_produtos": len(self.produtos),
+            "produtos": self.listar()
+        }
