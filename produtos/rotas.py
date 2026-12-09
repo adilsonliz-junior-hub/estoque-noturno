@@ -1,4 +1,3 @@
-
 # produtos/rotas.py — estoque
 
 from fastapi import APIRouter
@@ -15,19 +14,16 @@ class QuantidadeEntrada(BaseModel):
     quantidade: int
 
 
-# Lista o estoque
 @router.get("", summary="Listar o estoque")
 def listar(quem: UsuarioAtual):
     return servico.listar(quem)
 
 
-# Registra entrada de produtos
-@router.post("/{codigo}/entrada", summary="Dar entrada no estoque")
+@router.post("/{codigo}/entrada", summary="Dar entrada (almoxarifado)")
 def entrada(codigo: str, dados: QuantidadeEntrada, quem: UsuarioAtual):
     return servico.entrada(quem, codigo, dados.quantidade)
 
 
-# Registra saída de produtos
-@router.post("/{codigo}/saida", summary="Dar saída do estoque")
+@router.post("/{codigo}/saida", summary="Dar saída (almoxarifado)")
 def saida(codigo: str, dados: QuantidadeEntrada, quem: UsuarioAtual):
     return servico.saida(quem, codigo, dados.quantidade)

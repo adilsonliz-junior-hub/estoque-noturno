@@ -1,4 +1,3 @@
-
 # produtos/servico.py — as regras de produtos e estoque
 
 from api.erros import nao_encontrado, proibido, recusado
@@ -12,42 +11,24 @@ def listar(quem):
     return repo.almoxarifado().listar()
 
 
-# Registra a entrada de produtos no estoque
+# Só o almoxarifado dá entrada
 def entrada(quem, codigo, qtd):
-
     if not quem.pode("movimentar_estoque"):
         raise proibido("Só o almoxarifado movimenta o estoque.")
-
     if qtd <= 0:
         raise recusado("A quantidade precisa ser maior que zero.")
-
-    produto = repo.buscar(codigo)
-
-    if produto is None:
-        raise nao_encontrado("Produto não encontrado.")
-
     if not repo.almoxarifado().entrada(codigo, qtd):
         raise nao_encontrado("Produto não encontrado.")
+    return repo.buscar(codigo).listar_produtos()
 
-    return produto.listar_produtos()
 
-
-# Registra a saída de produtos do estoque
+# Só o almoxarifado dá saída, e nunca deixa o saldo negativo
 def saida(quem, codigo, qtd):
-
     if not quem.pode("movimentar_estoque"):
         raise proibido("Só o almoxarifado movimenta o estoque.")
-
     produto = repo.buscar(codigo)
-
     if produto is None:
         raise nao_encontrado("Produto não encontrado.")
-
     if not produto.saida(qtd):
-        raise recusado(
-            "Saldo insuficiente: há "
-            + str(produto.quantidade)
-            + " em estoque."
-        )
-
+        raise recusado("Saldo insuficiente: há " + str(produto.quantidade) + " em estoque.")
     return produto.listar_produtos()
